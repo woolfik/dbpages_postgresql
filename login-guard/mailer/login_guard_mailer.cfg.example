@@ -1,0 +1,40 @@
+; DBPages Login Guard - mailer configuration
+;
+; Copy to login_guard_mailer.cfg next to the script and chmod 600 it:
+; the file holds the SMTP and database passwords.
+;
+; The recipient is NOT set here - it comes from alert_email in
+; dbpages.login_guard_config of each database.
+
+[smtp]
+host     = smtp.example.com
+; 587 with ssl = false -> STARTTLS; 465 with ssl = true -> SMTPS
+port     = 587
+ssl      = false
+; set to false only for a local relay (port 25) without TLS
+starttls = true
+user     = alerts@example.com
+password = CHANGE_ME
+from     = alerts@example.com
+
+; One section per DBPages database. The section name after "database"
+; is only a label for the log.
+;
+; The role needs nothing but:
+;   GRANT USAGE ON SCHEMA dbpages TO login_guard_mailer;
+;   GRANT EXECUTE ON FUNCTION dbpages.login_guard_mail_pending() TO login_guard_mailer;
+;   GRANT EXECUTE ON FUNCTION dbpages.login_guard_mail_sent(bigint) TO login_guard_mailer;
+
+[database site1]
+host     = 127.0.0.1
+port     = 5432
+name     = site1
+user     = login_guard_mailer
+password = CHANGE_ME
+
+[database site2]
+host     = 127.0.0.1
+port     = 5432
+name     = site2
+user     = login_guard_mailer
+password = CHANGE_ME

@@ -1,0 +1,42 @@
+# DBPages servlet configuration for PostgreSQL
+# <webapp>/WEB-INF/classes/config.properties
+# Never commit the real file: it holds the SMTP password.
+
+# JNDI data source from META-INF/context.xml (java:comp/env/<connection>)
+connection = db
+useCompress = false
+useSecureConnection = false
+
+# page shown for "/"
+startup = public.home
+
+# hooks (optional), e.g. beforePage = public.before_page
+beforeSession =
+beforePage =
+afterPage =
+# required: clears the page buffer at the end of every request
+afterSession = dbpages.reset
+
+# allowlist of functions callable from a URL; "*" = everything (do not leave it).
+# Generate it with engine/scripts/apply_allowedprocedures.sh
+allowedProcedures = home,public.home
+
+downloadProcs = dbpages.process_download
+uploadProcs = dbpages.process_upload
+
+# PostgreSQL: the engine lives in schema "dbpages" (the Oracle package "http"
+# in the original), and parameters are passed by name (aname := ?)
+packageName = dbpages
+namedParams = true
+
+charset = utf-8
+
+# used only by dbpages.send_mail()
+smtpHost = smtp.example.com
+smtpUser =
+smtpPasswd =
+smtpFrom = noreply@example.com
+
+# KEEP false IN PRODUCTION: true prints every request parameter, including
+# passwords typed into login forms, to Tomcat's stdout (catalina.out)
+debug = false

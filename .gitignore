@@ -1,0 +1,28 @@
+# build output
+mcp/build/
+mcp/dist/
+mcp/lib/*.jar
+*.class
+
+# local configuration with passwords
+context.xml
+config.properties
+*.cfg
+!*.cfg.example
+
+# backups and logs
+*.bak
+*.bak_*
+*.log
+
+# editors / tools
+.idea/
+.vscode/
+__pycache__/
+.claude/
+.claude/gpt-review/
+
+# files copied from the server for analysis (never commit)
+_server/
+engine/build/
+engine/lib/*.jar

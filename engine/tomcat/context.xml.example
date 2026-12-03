@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  <webapp>/META-INF/context.xml
+
+  The DBPages servlet looks up the data source java:comp/env/db.
+  Needs the PostgreSQL JDBC driver (postgresql-*.jar) in Tomcat's lib/.
+  Put the real password here ON THE SERVER only; never commit this file.
+-->
+<Context>
+  <!-- session cookie not sent with cross-site POSTs (CSRF defence in depth) -->
+  <CookieProcessor className="org.apache.tomcat.util.http.Rfc6265CookieProcessor"
+                   sameSiteCookies="lax"/>
+
+  <Resource name="db"
+            auth="Container"
+            type="javax.sql.DataSource"
+            maxTotal="20"
+            maxIdle="10"
+            maxWaitMillis="10000"
+            username="mysite_app"
+            password="CHANGE_ME"
+            driverClassName="org.postgresql.Driver"
+            url="jdbc:postgresql://127.0.0.1:5432/mysite"/>
+</Context>
